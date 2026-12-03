@@ -1,5 +1,7 @@
 # Tareas de PROY-TOBE-008
 
+> **HISTÓRICO/RETIRADO (2026-12-03).** Lista conservada solo como evidencia.
+
 | ID | Estado | Dependencias | Tarea | Verificación |
 |---|---|---|---|---|
 | TASK-001 | completada | Ninguna | Cerrar spec, plan y contrato. | Artefactos indexados. |

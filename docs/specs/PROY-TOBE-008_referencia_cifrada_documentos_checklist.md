@@ -1,5 +1,7 @@
 # Checklist de PROY-TOBE-008
 
+> **HISTÓRICO/RETIRADO (2026-12-03).** No representa una puerta vigente.
+
 ## Antes de implementar
 
 - [x] Spec aprobada y ambigüedades críticas resueltas.

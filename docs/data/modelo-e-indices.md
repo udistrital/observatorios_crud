@@ -2,7 +2,7 @@
 
 ## Referencia
 
-[VERIFICADO] Inspección estática de `f51497c` y `PROY-TOBE-008` el 2026-11-12.
+[VERIFICADO] Inspección estática de `f51497c` y retiro `PROY-TOBE-009` el 2026-12-03.
 No se consultaron mappings ni documentos de ambientes reales.
 
 ## Persistencia
@@ -82,15 +82,11 @@ Registro observado:
   máximo 2048 caracteres.
 - [VERIFICADO] `migrar_data`, `eliminar_data_campos` y validaciones manuales no
   forman un contrato uniforme entre todas las vistas.
-- [VERIFICADO] Para emitir o consumir una referencia documental, el CRUD exige una
-  estructura activa `Documental`, un único campo activo llamado `hash` y
-  exactamente un registro activo cuyo valor coincide con `documento_id`.
-- [VERIFICADO] La validación recorre documentos activos de `atlas_procesos`,
-  `atlas_factores`, `atlas_caracteristicas`, `atlas_aspectos` y el índice dinámico;
-  no depende solo de las referencias resumidas del padre.
-- [VERIFICADO] La referencia `v1_` cifra los cuatro IDs y es efímera: no se
-  persiste, no crea índice ni cambia mappings. El hash original permanece en
-  `data[]` para carga, edición y eliminación existentes.
+- [VERIFICADO] Una estructura `Documental` conserva el identificador original en
+  el campo reservado `hash` dentro de `data[]`; el CRUD no lo cifra ni emite una
+  referencia derivada.
+- [VERIFICADO] La visualización no provoca una validación jerárquica adicional en
+  este API; el cliente usa el hash almacenado para consultar el Gestor.
 
 ## Tipos admitidos
 
