@@ -33,7 +33,8 @@ Consolidar especificaciones del backend CRUD con enfoque en **historias de usuar
 
 - [PROY-TOBE-006 Correlation ID](PROY-TOBE-006_correlation_id_trazabilidad_mid_crud.md)
 - [PROY-TOBE-007 Tipo de campo Enlace](PROY-TOBE-007_tipo_campo_enlace.md)
-- [PROY-TOBE-008 Referencia cifrada documental (implementada)](PROY-TOBE-008_referencia_cifrada_documentos.md)
+- [PROY-TOBE-008 Referencia cifrada documental (retirada/histórica)](PROY-TOBE-008_referencia_cifrada_documentos.md)
+- [PROY-TOBE-009 Retiro de referencias documentales (implementada; producción bloqueada)](PROY-TOBE-009_retirar_referencias_documentales.md)
 
 ## AS-IS canónico
 

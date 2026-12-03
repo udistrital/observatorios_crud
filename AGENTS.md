@@ -4,7 +4,7 @@
 
 `observatorios_crud` expone la API REST del dominio Observatorios. Administra procesos, factores, caracteristicas, aspectos, estructuras de evidencia, campos, registros, observatorios y configuraciones de graficos.
 
-Es un backend independiente del cliente. Persiste los datos funcionales principalmente en Elasticsearch. SQLite existe para las aplicaciones internas de Django, no para los documentos de dominio. En el flujo documental activo, este repositorio guarda metadatos y el hash del archivo; el binario pertenece al Gestor Documental. La carga, el reemplazo y la eliminacion siguen en el cliente, pero la visualizacion activa pasa por referencias cifradas y el proxy validado de este CRUD.
+Es un backend independiente del cliente. Persiste los datos funcionales principalmente en Elasticsearch. SQLite existe para las aplicaciones internas de Django, no para los documentos de dominio. En el flujo documental activo, este repositorio guarda metadatos y el hash del archivo; el binario pertenece al Gestor Documental. Carga, visualizacion, reemplazo y eliminacion del binario se realizan desde el cliente contra ese servicio; el CRUD no emite referencias ni transmite contenido documental.
 
 ## Tecnologias verificadas
 
@@ -94,8 +94,6 @@ Familias principales:
 - `/api/{version}/campos/estructuras/`
 - `/api/{version}/campos/datos/`
 - `/api/{version}/campos/archivos/`
-- `/api/{version}/campos/documentos/referencias/`
-- `/api/{version}/campos/documentos/{referencia}/`
 - `/api/{version}/datosArchivo`
 - `/api/{version}/observatorios`
 
@@ -127,8 +125,6 @@ Las estructuras se almacenan en indices dinamicos con forma `atlas_estructura_<t
 - `GET|PUT|PATCH|DELETE /campos/estructuras/{estructura_id}/`: estructura y campos.
 - `GET|POST|DELETE /campos/datos/{estructura_id}/`: consulta, creacion y limpieza de registros.
 - `PUT|PATCH|DELETE /campos/datos/{estructura_id}/{registro_id}/`: actualizacion, estado y eliminacion.
-- `POST /campos/documentos/referencias/`: valida el contexto y emite una referencia Fernet `v1_` efimera.
-- `GET /campos/documentos/{referencia}/`: revalida el contexto y transmite el JSON del Gestor Documental.
 
 Los registros se guardan dentro de la lista `data` de la estructura. El identificador visible es la posicion del arreglo y puede cambiar al eliminar elementos.
 
@@ -140,9 +136,7 @@ Este repositorio no almacena el binario documental. El cliente guarda en un camp
 
 La vista previa exige sintácticamente un header `Authorization: Bearer <texto>`, pero no valida firma, identidad, expiración ni rol. Además valida extensión/MIME/firma, rechaza macros y recursos externos, limita tamaño, frecuencia y tiempo, y ejecuta LibreOffice con un usuario dedicado. Sus límites y ejecutable se configuran mediante las variables `LIBREOFFICE_*` y `DOCUMENT_PREVIEW_*` de `.env.template`.
 
-Las dos rutas de visualizacion documental tambien comprueban solo la sintaxis Bearer; no incorporan verificador JWT ni ACL por proceso. El POST valida en Elasticsearch la cadena activa proceso, factor, caracteristica, aspecto y estructura `Documental`, un unico campo activo `hash` y exactamente un registro activo coincidente. El GET descifra con TTL, repite esa validacion y consulta la URL fija HTTPS `GESTOR_DOCUMENTAL/document/{documento_id}`, reenviando el mismo Bearer. La respuesta se completa en un `SpooledTemporaryFile` antes del 200, con limite de bytes, timeout, tasa y concurrencia por proceso.
-
-La referencia cifrada oculta los IDs pero es transferible entre sesiones autenticadas durante su TTL. El Bearer reenviado sigue sujeto a los permisos del Gestor; una credencial con alcance amplio podria consultar directamente el Gestor y permanece como riesgo residual.
+Las rutas de referencias cifradas y proxy documental fueron retiradas. La visualizacion activa usa `/documentos/:hash` en el cliente y `GET GESTOR_DOCUMENTAL/document/{hash}`. La revision estatica del Gestor no demuestra uso del Bearer ni ACL usuario/documento; produccion permanece bloqueada hasta contar con autorizacion efectiva por objeto y una prueba de denegacion.
 
 Las rutas heredadas `/datosArchivo/...` pretenden manejar metadata, no bytes. En el codigo actual dependen de atributos antiguos de `EstructuraCamposModelo`; no las asuma operativas sin reproducir y corregir ese flujo.
 
@@ -154,10 +148,9 @@ El contrato activo es:
 
 ```text
 observatorios_cliente
-  -> Gestor Documental: carga, reemplazo y eliminacion del binario
-  -> observatorios_crud: estructura, campos, metadatos, hash y visualizacion validada
+  -> Gestor Documental: carga, visualizacion, reemplazo y eliminacion del binario
+  -> observatorios_crud: estructura, campos, metadatos y hash
 observatorios_crud
-  -> Gestor Documental: GET fijo para la visualizacion, con Bearer reenviado
   -> Elasticsearch: documento de estructura y registros embebidos
 ```
 
@@ -198,14 +191,9 @@ Estas variables aparecen en `.env.template`, pero el comportamiento CORS actual 
 
 ### Visualizacion documental
 
-- `DOCUMENT_REFERENCE_KEY`: clave Fernet real, obligatoria para emitir/consumir referencias y sin valor predeterminado util.
-- `GESTOR_DOCUMENTAL`: URL base fija; debe usar HTTPS.
-
-La vigencia de referencias (7 dias), la prohibicion de HTTP, los timeouts y los
-limites/tasa del proxy son constantes operativas de `settings.py`; no son
-variables de entorno ni parametros SSM.
-
-Produccion usa Gunicorn `gthread`, 2 workers por 4 threads y timeout de 240 segundos. El semaforo documental es local a cada worker/proceso y se conserva hasta cerrar la respuesta; con el valor predeterminado admite hasta 2 consultas simultaneas por proceso, no un limite global compartido.
+El CRUD no requiere `DOCUMENT_REFERENCE_KEY`, `GESTOR_DOCUMENTAL`, TTL ni limites
+de proxy. Esos elementos pertenecieron al mecanismo retirado. La configuracion del
+GET directo corresponde a los ambientes de `observatorios_cliente`.
 
 Nunca escriba valores sensibles en documentacion, pruebas, logs ni commits. El archivo real `osiris/.env` y variantes locales no son documentacion.
 

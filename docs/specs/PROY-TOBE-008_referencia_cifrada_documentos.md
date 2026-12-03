@@ -1,11 +1,16 @@
 # PROY-TOBE-008 Referencia cifrada y validación documental
 
+> **RETIRADA el 2026-12-03.** Se conserva como evidencia histórica de la
+> implementación introducida en `156d5f1`; no describe el AS-IS ni autoriza
+> reintroducir rutas, proxy o cifrado. Fue reemplazada por
+> [`PROY-TOBE-009`](PROY-TOBE-009_retirar_referencias_documentales.md).
+
 ## Identidad
 
 | Campo | Valor |
 |---|---|
 | Sistema dueño | `observatorios_crud` |
-| Estado | implementado; cobertura unitaria y checks ejecutados |
+| Estado | retirada; referencia histórica incompatible con el flujo vigente |
 | Referencia | `develop@f51497c` + cambios locales, 2026-11-11 |
 | Reemplaza | Consulta directa Cliente → Gestor solo para visualización |
 
