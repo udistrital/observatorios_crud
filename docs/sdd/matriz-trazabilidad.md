@@ -20,6 +20,8 @@ documentales estables para localizar evidencia y pruebas.
 | REQ-ASIS-CRUD-010 | Gestionar dashboards | BR-010 dashboard deriva índice de gráficos; AC-010 filtra por observatorio | `/dashboards/*` | `apps/dashboards/views.py` | No identificada | [VERIFICADO] |
 | REQ-ASIS-CRUD-011 | Configurar y construir gráficos | BR-011 configuración depende de tipo; AC-011 catálogo expone tipos | `/graficos/*`, `/constructor_graficos/*` | `apps/dashboards/views.py`, `apps/graficos/views.py` | No identificada | [INFERIDO] ejecución parcial rota |
 | REQ-ASIS-CRUD-012 | Cargar datos heredados | BR-012 pretende `FORM`, CSV o JSON; AC-012 no reproducido | `/datos/*`, `/datosArchivo/*` | `apps/datos/views.py` | No identificada | [INFERIDO] no operativo |
+| REQ-ASIS-CRUD-013 | Emitir referencia documental | Capacidad retirada; no existe ruta ni serializer/utilidad de cifrado | No aplica | historial `PROY-TOBE-008` | Retiradas | [RETIRADO] cliente nuevo no la consume |
+| REQ-ASIS-CRUD-014 | Transmitir documento validado | Capacidad retirada; el CRUD no consulta el Gestor | No aplica | historial `PROY-TOBE-008` | Retiradas | [RETIRADO] visor usa GET directo |
 
 ## Trazabilidad cruzada
 
@@ -28,11 +30,13 @@ documentales estables para localizar evidencia y pruebas.
 | Cliente a CRUD | REQ-001 a REQ-011 | Servicios y componentes Vue | [`matriz_interacciones.md`](matriz_interacciones.md) |
 | Cliente a CRUD, tipo Enlace | `PROY-TOBE-007` / cliente `PROY-TOBE-008` | `Tablero.vue` | `apps/campos/utils.py`; `src/utils/enlaces.js` |
 | Cliente a Gestor y luego CRUD | REQ-007 | `Tablero.vue` | Repositorio cliente, `src/service/gestorDocumentalService.js` |
+| Cliente a CRUD para visualización | REQ-013 y REQ-014 | Ninguno vigente | Capacidades retiradas por CRUD `PROY-TOBE-009` |
+| Cliente a Gestor para contenido | cliente `PROY-TOBE-010` | `DocumentoVisor.vue` | GET directo; ACL por documento no demostrada |
 | MID a `datosArchivo` | REQ-012 | `observatorios_mid` | `services/observatorios_service.py`; estado legado |
 
 ## Vacíos
 
-- [VERIFICADO] REQ-008, parte de REQ-009 y los casos Enlace de REQ-006/007 tienen pruebas identificadas.
+- [VERIFICADO] REQ-008, parte de REQ-009 y los casos Enlace de REQ-006/007 tienen pruebas identificadas; las pruebas de REQ-013/014 fueron retiradas con la capacidad.
 - [NO VERIFICADO] No hay cobertura, rendimiento, disponibilidad o límites
   institucionales medidos.
 - [PROPUESTA] Una evolución debe crear IDs TO-BE nuevos, enlazar AC con pruebas y

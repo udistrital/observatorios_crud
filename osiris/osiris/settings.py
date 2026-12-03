@@ -54,7 +54,7 @@ LOGGING = {
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-insecure-key-change-me")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = env_bool("DEBUG", True)
 ALLOWED_HOSTS = ["*",]
 #ALLOWED_HOSTS = [
 #    "pruebasapi.intranetoas.udistrital.edu.co",
@@ -274,7 +274,6 @@ DOCUMENT_PREVIEW_TIMEOUT_SECONDS = int(os.getenv(
     "DOCUMENT_PREVIEW_TIMEOUT_SECONDS",
     "20"
 ))
-
 
 REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',

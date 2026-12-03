@@ -2,7 +2,7 @@
 
 ## Referencia
 
-[VERIFICADO] Inspección estática de `observatorios_crud@3de996b` el 2026-11-10.
+[VERIFICADO] Inspección estática de `f51497c` y retiro `PROY-TOBE-009` el 2026-12-03.
 No se consultaron mappings ni documentos de ambientes reales.
 
 ## Persistencia
@@ -82,6 +82,11 @@ Registro observado:
   máximo 2048 caracteres.
 - [VERIFICADO] `migrar_data`, `eliminar_data_campos` y validaciones manuales no
   forman un contrato uniforme entre todas las vistas.
+- [VERIFICADO] Una estructura `Documental` conserva el identificador original en
+  el campo reservado `hash` dentro de `data[]`; el CRUD no lo cifra ni emite una
+  referencia derivada.
+- [VERIFICADO] La visualización no provoca una validación jerárquica adicional en
+  este API; el cliente usa el hash almacenado para consultar el Gestor.
 
 ## Tipos admitidos
 
@@ -119,5 +124,8 @@ extremo a extremo.
 - [NO VERIFICADO] Políticas de concurrencia, `seq_no`, locks o prevención de
   actualizaciones perdidas.
 - [NO VERIFICADO] Integridad periódica entre referencias padre e hijo.
+- [VERIFICADO] La validación documental es de asociación, no una ACL: el CRUD solo
+  comprueba la sintaxis Bearer y el Gestor conserva la decisión sobre el Bearer
+  reenviado.
 - [PROPUESTA] Cualquier cambio de modelo debe especificar compatibilidad, migración,
   reversión y tratamiento de datos existentes antes de modificar código.

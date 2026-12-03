@@ -6,7 +6,7 @@
 |---|---|
 | Sistema | `observatorios_crud` |
 | Estado | AS-IS |
-| Referencia | `3de996b`, 2026-11-10 |
+| Referencia | `f51497c` + retiro `PROY-TOBE-009`, 2026-12-03 |
 | Evidencia principal | `osiris/apps/{procesos,factores,caracteristicas,aspectos,estructuras}/` |
 
 ## Contexto y alcance
@@ -49,7 +49,8 @@ escrituras puede dejar estado parcial.
 ## Contratos y NFR
 
 Rutas y respuestas: [`../api/openapi.yaml`](../api/openapi.yaml). [VERIFICADO] No
-hay transacción multiíndice ni autorización por objeto. [NO VERIFICADO] Límites de
+hay transacción multiíndice ni autorización por objeto. La visualización no valida
+la jerarquía en este API. [NO VERIFICADO] Límites de
 rendimiento, disponibilidad y concurrencia.
 
 ## Pruebas, riesgos y dudas

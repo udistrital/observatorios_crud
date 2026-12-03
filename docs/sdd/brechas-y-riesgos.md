@@ -24,6 +24,9 @@ no se afirma cumplimiento ni auditoría de seguridad formal.
 | CRUD-R-014 | Media | [VERIFICADO] | CI publica sin ejecutar tests ni `manage.py check`. | `.drone.yml` | Cadena de entrega |
 | CRUD-R-015 | Media | [VERIFICADO] | Compose con nombre productivo usa `runserver`; puerto Nginx diverge. | Compose y Nginx | Operación |
 | CRUD-R-016 | Media | [NO VERIFICADO] | No hay procedimiento versionado de backup/restore ni objetivos RPO/RTO. | revisión documental | Recuperabilidad |
+| CRUD-R-017 | Crítica | [VERIFICADO] diseño / [NO VERIFICADO] aislamiento | El visor consulta directamente el Gestor por hash; el servicio inspeccionado no usa Bearer ni aplica ACL usuario/documento comprobable. Producción bloqueada. | cliente `PROY-TOBE-010`; `gestor_documental_mid` | OWASP API1/API2 |
+| CRUD-R-018 | Alta | [VERIFICADO] | Clientes antiguos que dependan de `/campos/documentos/*` reciben 404 tras el retiro. | `apps/campos/urls.py`; despliegue coordinado | Compatibilidad |
+| CRUD-R-019 | Alta | [VERIFICADO] | Enlaces históricos `v1_` no se pueden resolver una vez retirados clave, descifrado y endpoint. | `PROY-TOBE-008` histórico | Compatibilidad |
 
 ## Controles positivos observados
 
@@ -42,5 +45,7 @@ no se afirma cumplimiento ni auditoría de seguridad formal.
 - [PROPUESTA] Normalizar errores solo mediante una spec TO-BE compatible.
 - [PROPUESTA] Versionar mappings, consistencia y recuperación antes de cambios de
   datos.
+- [PROPUESTA] Incorporar autorización efectiva por documento y prueba E2E de
+  denegación; ni hash ni cifrado deben sustituir una ACL.
 
 Estas propuestas no autorizan cambios de código.

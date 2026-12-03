@@ -4,7 +4,7 @@
 
 `observatorios_crud` expone la API REST del dominio Observatorios. Administra procesos, factores, caracteristicas, aspectos, estructuras de evidencia, campos, registros, observatorios y configuraciones de graficos.
 
-Es un backend independiente del cliente. Persiste los datos funcionales principalmente en Elasticsearch. SQLite existe para las aplicaciones internas de Django, no para los documentos de dominio. En el flujo documental activo, este repositorio guarda metadatos y el hash del archivo; el binario pertenece al Gestor Documental consumido por `observatorios_cliente`.
+Es un backend independiente del cliente. Persiste los datos funcionales principalmente en Elasticsearch. SQLite existe para las aplicaciones internas de Django, no para los documentos de dominio. En el flujo documental activo, este repositorio guarda metadatos y el hash del archivo; el binario pertenece al Gestor Documental. Carga, visualizacion, reemplazo y eliminacion del binario se realizan desde el cliente contra ese servicio; el CRUD no emite referencias ni transmite contenido documental.
 
 ## Tecnologias verificadas
 
@@ -136,6 +136,8 @@ Este repositorio no almacena el binario documental. El cliente guarda en un camp
 
 La vista previa exige sintácticamente un header `Authorization: Bearer <texto>`, pero no valida firma, identidad, expiración ni rol. Además valida extensión/MIME/firma, rechaza macros y recursos externos, limita tamaño, frecuencia y tiempo, y ejecuta LibreOffice con un usuario dedicado. Sus límites y ejecutable se configuran mediante las variables `LIBREOFFICE_*` y `DOCUMENT_PREVIEW_*` de `.env.template`.
 
+Las rutas de referencias cifradas y proxy documental fueron retiradas. La visualizacion activa usa `/documentos/:hash` en el cliente y `GET GESTOR_DOCUMENTAL/document/{hash}`. La revision estatica del Gestor no demuestra uso del Bearer ni ACL usuario/documento; produccion permanece bloqueada hasta contar con autorizacion efectiva por objeto y una prueba de denegacion.
+
 Las rutas heredadas `/datosArchivo/...` pretenden manejar metadata, no bytes. En el codigo actual dependen de atributos antiguos de `EstructuraCamposModelo`; no las asuma operativas sin reproducir y corregir ese flujo.
 
 La carga de imagenes de observatorios en `apps/elasticsearch_utils/models.py` es otro caso de uso y no constituye almacenamiento documental.
@@ -146,8 +148,9 @@ El contrato activo es:
 
 ```text
 observatorios_cliente
-  -> Gestor Documental: carga/consulta/eliminacion del binario
+  -> Gestor Documental: carga, visualizacion, reemplazo y eliminacion del binario
   -> observatorios_crud: estructura, campos, metadatos y hash
+observatorios_crud
   -> Elasticsearch: documento de estructura y registros embebidos
 ```
 
@@ -158,7 +161,7 @@ El cliente configura este API mediante `MAIN_BACKEND` y usa las familias `/estru
 ### Servidor Django
 
 - `SECRET_KEY`
-- `DEBUG` y `ALLOWED_HOSTS` aparecen en la plantilla, aunque el codigo actual fija `DEBUG=True` y `ALLOWED_HOSTS=["*"]`.
+- `DEBUG` se lee del entorno con valor local predeterminado `True`; `ALLOWED_HOSTS` sigue abierto en codigo.
 - `DJANGO_LOG_LEVEL`
 - `STATIC_ROOT`
 - `SECURE_SSL_REDIRECT`
@@ -185,6 +188,12 @@ El arranque falla si usuario o contrasena de Elasticsearch quedan vacios.
 - `CORS_ALLOWED_ORIGINS`
 
 Estas variables aparecen en `.env.template`, pero el comportamiento CORS actual se decide en codigo segun `PARAMETER_STORE`.
+
+### Visualizacion documental
+
+El CRUD no requiere `DOCUMENT_REFERENCE_KEY`, `GESTOR_DOCUMENTAL`, TTL ni limites
+de proxy. Esos elementos pertenecieron al mecanismo retirado. La configuracion del
+GET directo corresponde a los ambientes de `observatorios_cliente`.
 
 Nunca escriba valores sensibles en documentacion, pruebas, logs ni commits. El archivo real `osiris/.env` y variantes locales no son documentacion.
 

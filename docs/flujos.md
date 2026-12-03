@@ -33,3 +33,14 @@ Persistir metadatos y hash enviados directamente por `observatorios_cliente`.
 ### Brechas
 - `datosArchivo` permanece como ruta heredada y [INFERIDO] no operativa.
 - El contrato de errores sigue siendo heterogéneo.
+
+## Visualización documental fuera del CRUD
+
+1. El cliente obtiene el hash almacenado en `/campos/datos/{estructura}/`.
+2. Abre `/documentos/{hash}`.
+3. El visor consulta directamente `GET GESTOR_DOCUMENTAL/document/{hash}` con
+   Bearer.
+
+El CRUD no emite referencias, no descifra, no aplica TTL y no transmite el JSON
+documental. La revisión del Gestor no demuestra ACL usuario/documento; el
+despliegue a producción está bloqueado hasta implementar y probar esa autorización.

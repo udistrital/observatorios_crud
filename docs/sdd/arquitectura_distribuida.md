@@ -9,10 +9,12 @@
 ## Límites de responsabilidad
 - **CRUD (este repo)**: API de dominio y persistencia/indexación.
 - **observatorios_cliente**: consumo UI.
-- **Gestor Documental**: almacenamiento binario consumido directamente por cliente.
+- **Gestor Documental**: almacenamiento binario; cliente lo consume para
+  carga/consulta/reemplazo/eliminación.
 - **observatorios_mid**: dependencia legada para un flujo `datosArchivo` no verificado.
 
 ## Integraciones críticas
 1. Cliente -> CRUD (`api/v1/*`).
-2. Cliente -> Gestor Documental y cliente -> CRUD (`campos/datos/*`).
-3. MID -> CRUD (`datosArchivo/*`) como integración legada.
+2. Cliente -> Gestor Documental para binarios, incluido `GET document/{hash}`.
+3. Cliente -> CRUD para metadatos (`campos/datos/*`).
+4. MID -> CRUD (`datosArchivo/*`) como integración legada.

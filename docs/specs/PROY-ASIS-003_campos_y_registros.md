@@ -1,11 +1,11 @@
-# PROY-ASIS-003 Campos, registros y vista previa
+# PROY-ASIS-003 Campos, registros y documentos
 
 ## Identidad
 
 | Campo | Valor |
 |---|---|
 | Sistema/estado | `observatorios_crud` / AS-IS |
-| Referencia | `1ad6ef3` + `PROY-TOBE-007`, 2026-11-11 |
+| Referencia | `f51497c` + `PROY-TOBE-007/009`, 2026-12-03 |
 | Evidencia | `osiris/apps/campos/`; `osiris/apps/datos/` |
 
 ## Objetivo y alcance
@@ -14,8 +14,8 @@
 estructura, **para** capturar datos tabulares o metadatos documentales.
 
 Incluye catálogo de tipos, estructura, datos embebidos, alias `archivos` y vista
-previa. Las rutas antiguas `datos`/`datosArchivo` se documentan como legado, no
-como operativas.
+previa. La visualización binaria ocurre fuera del CRUD. Las rutas antiguas
+`datos`/`datosArchivo` se documentan como legado, no como operativas.
 
 ## Requisitos y reglas
 
@@ -46,12 +46,15 @@ como operativas.
 ## Contratos, NFR y pruebas
 
 Ver [`../api/openapi.yaml`](../api/openapi.yaml) y
-[`../data/modelo-e-indices.md`](../data/modelo-e-indices.md). Existen 9 pruebas de
-vista previa y 7 pruebas unitarias del tipo Enlace en `apps/campos/tests.py`; la
-cobertura de registros continúa limitada a su conversión pura. [NO VERIFICADO]
+[`../data/modelo-e-indices.md`](../data/modelo-e-indices.md). Las 16 pruebas de
+`apps.campos` (vista previa y tipo Enlace) aprobaron con Python 3.11; la cobertura
+de registros continúa limitada a su conversión pura. No se ejecutó una prueba
+end-to-end con Elasticsearch y Gestor reales. [NO VERIFICADO]
 Rendimiento con arreglos grandes, concurrencia y mappings reales.
 
 ## Riesgos
 
 IDs inestables, `page_size` sin máximo, actualizaciones perdidas, alias confuso y
-Bearer no validado. `datosArchivo` no debe reactivarse sin spec TO-BE y migración.
+Bearer no validado en vista previa. La autorización documental queda fuera de este
+API y no está demostrada en el Gestor. `datosArchivo` no debe
+reactivarse sin spec TO-BE y migración.
